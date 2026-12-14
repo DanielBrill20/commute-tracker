@@ -1,0 +1,38 @@
+{
+  "toWork":{
+    "origin":{
+      "address":""
+    },
+    "destination":{
+      "address":""
+    },
+    "travelMode": "DRIVE",
+    "routingPreference": "TRAFFIC_AWARE_OPTIMAL",
+    "computeAlternativeRoutes": false,
+    "routeModifiers": {
+      "avoidTolls": false,
+      "avoidHighways": false,
+      "avoidFerries": false
+    },
+    "languageCode": "en-US",
+    "units": "METRIC"
+  },
+  "toHome":{
+    "origin":{
+      "address":""
+    },
+    "destination":{
+      "address":""
+    },
+    "travelMode": "DRIVE",
+    "routingPreference": "TRAFFIC_AWARE_OPTIMAL",
+    "computeAlternativeRoutes": false,
+    "routeModifiers": {
+      "avoidTolls": false,
+      "avoidHighways": false,
+      "avoidFerries": false
+    },
+    "languageCode": "en-US",
+    "units": "METRIC"
+  }
+}
