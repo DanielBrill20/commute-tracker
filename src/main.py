@@ -29,7 +29,7 @@ def build_headers_and_payload() -> Dict[str, Dict[Any, Any]]:
     to_home_req['origin']['address'] = envs['WORK_ADDRESS']
     to_home_req['destination']['address'] = envs['HOME_ADDRESS']
     return {'headers': headers, 'to_work':to_work_req, 'to_home':to_home_req}
-    
+
 def request_route():
     URL = 'https://routes.googleapis.com/directions/v2:computeRoutes'
     data = build_headers_and_payload()
