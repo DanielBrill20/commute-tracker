@@ -26,7 +26,7 @@ def build_headers_and_payload() -> Dict[str, Dict[Any, Any]]:
     headers = {'Content-Type': 'application/json',
                'X-Goog-Api-Key': envs['API_KEY'],
                'X-Goog-FieldMask': 'routes.duration'}
-    with open('requests.json', 'r') as f:
+    with open('requests_template.json', 'r') as f:
         data = json.load(f)
     to_work_req = data['toWork']
     to_home_req = data['toHome']
