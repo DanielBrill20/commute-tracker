@@ -46,7 +46,7 @@ def build_headers_and_payload() -> Dict[str, Dict[Any, Any]]:
         'X-Goog-FieldMask': 'routes.duration'
     }
     
-    with open('requests_template.json', 'r') as f:
+    with open(f"{REPO_ROOT}/src/requests_template.json", 'r') as f:
         data = json.load(f)
     to_work_req = data['toWork']
     to_home_req = data['toHome']
