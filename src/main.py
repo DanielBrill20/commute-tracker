@@ -67,7 +67,7 @@ def create_commutes_table(con: sqlite3.Connection) -> None:
             origin              TEXT NOT NULL,
             destination         TEXT NOT NULL,
             duration_seconds    INTEGER,
-            status              TEXT NOT NULL
+            status_code         INTEGER
         )
         """
     )
@@ -79,7 +79,7 @@ def insert_commute(
     origin: str,
     destination: str,
     duration_seconds: int,
-    status: str
+    status_code: int
 ) -> None:
     cur = con.cursor()
     cur.execute(
@@ -90,13 +90,13 @@ def insert_commute(
             origin,
             destination,
             duration_seconds,
-            status
+            status_code
         )
         VALUES (?, ?, ?, ?, ?, ?)
         """,
         (
             observed_at_epoch, direction, origin,
-            destination, duration_seconds, status
+            destination, duration_seconds, status_code
         )
     )
 
@@ -118,6 +118,7 @@ def request_route(con: sqlite3.Connection) -> None:
             headers=req_data['headers'],
             json=req_data['to_work']
         )
+        response.raise_for_status()
         insert_commute(
             con=con,
             observed_at_epoch=observed_at_epoch,
@@ -125,7 +126,7 @@ def request_route(con: sqlite3.Connection) -> None:
             origin=req_data['to_work']['origin']['address'],
             destination=req_data['to_work']['destination']['address'],
             duration_seconds=extract_duration(response),
-            status='OK'
+            status_code=response.status_code
         )
 
     if (time(hour=TO_HOME_START_HOUR)
@@ -143,7 +144,7 @@ def request_route(con: sqlite3.Connection) -> None:
             origin=req_data['to_home']['origin']['address'],
             destination=req_data['to_home']['destination']['address'],
             duration_seconds=extract_duration(response),
-            status='OK'
+            status_code=response.status_code
         )
 
     con.commit()
